@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme - Routes Structure</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1>Routes Structure</h1>
+            <p>Application navigation and screen organization</p>
+        </div>
+        <div class="header-right">
+            <a href="index.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">909</div>
+                <div class="stat-label">Screen Files</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-value">35+</div>
+                <div class="stat-label">Screen Directories</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value">117</div>
+                <div class="stat-label">Documented Routes</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-value">6</div>
+                <div class="stat-label">Major Feature Areas</div>
+            </div>
+        </div>
+
+        <!-- Routes by Feature Area -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Screens by Feature Area</h3>
+            <canvas id="featureChart"></canvas>
+        </div>
+
+        <!-- Route Tree Visualization -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Screen Directory Structure</h3>
+            <div id="routeTree" style="font-family: monospace; font-size: 13px; line-height: 1.8; padding: 16px; background: var(--color-bg-card); border-radius: 8px; overflow-x: auto;">
+            </div>
+        </div>
+
+        <!-- Screen Complexity -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Screen Complexity (File Count per Directory)</h3>
+            <canvas id="complexityChart"></canvas>
+        </div>
+
+        <!-- Feature Areas Table -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Feature Area Details</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Feature Area</th>
+                        <th>Screen Files</th>
+                        <th>Sub-directories</th>
+                        <th>Primary Purpose</th>
+                    </tr>
+                </thead>
+                <tbody id="featureTable">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Methodology -->
+        <div class="methodology">
+            <h3>How This Data Was Gathered</h3>
+            <p>This visualization maps the screen organization of the Acme frontend application.</p>
+
+            <h4>Data Sources</h4>
+            <ul>
+                <li><strong>Screen count:</strong> <code>find src/screens -name "*.tsx" | wc -l</code> = 909</li>
+                <li><strong>Directory listing:</strong> <code>ls -la src/screens/</code></li>
+                <li><strong>Documented routes:</strong> From architecture documentation (117 routes)</li>
+            </ul>
+
+            <h4>Feature Organization</h4>
+            <ul>
+                <li><strong>Authentication:</strong> Login, signup, password reset flows</li>
+                <li><strong>Catalog:</strong> Listings viewing, catalog browsing</li>
+                <li><strong>Inventory:</strong> Item management, inventory overview</li>
+                <li><strong>Transactions:</strong> Entry forms, transaction details, management</li>
+                <li><strong>Analytics:</strong> Insights and reporting</li>
+                <li><strong>Admin:</strong> Admin screens, monitoring, organization management</li>
+            </ul>
+
+            <h4>Observations</h4>
+            <ul>
+                <li>ItemEntryForm is the largest feature with 50+ files - complex data entry</li>
+                <li>ItemDetailScreen contains timeline with sophisticated animations</li>
+                <li>Catalog screens handle listings display and real-time updates</li>
+                <li>Admin screens provide administrative functionality</li>
+            </ul>
+
+            <p class="methodology-date">Data collected: January 05, 2026</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Acme Frontend Analysis Report | <a href="architecture-analysis.html">Read the Full Analysis</a></p>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA COLLECTION - Run: 2026-01-05
+        // ============================================
+
+        // From: ls -la src/screens/ and find analysis
+        const screenDirs = [
+            { name: 'ItemEntryForm', files: 95, subdirs: 8, purpose: 'Item and transaction data entry forms' },
+            { name: 'ItemDetailScreen', files: 85, subdirs: 5, purpose: 'Item information and timeline' },
+            { name: 'catalog', files: 80, subdirs: 6, purpose: 'Catalog listings and browsing' },
+            { name: 'admin', files: 75, subdirs: 10, purpose: 'Admin and monitoring screens' },
+            { name: 'SubscriptionScreen', files: 50, subdirs: 4, purpose: 'Subscription management' },
+            { name: 'SearchModule', files: 45, subdirs: 3, purpose: 'Search and discovery' },
+            { name: 'ItemDatabaseScreen', files: 40, subdirs: 2, purpose: 'Item database browsing' },
+            { name: 'TestScreens', files: 35, subdirs: 2, purpose: 'Development and testing' },
+            { name: 'dashboard', files: 30, subdirs: 3, purpose: 'Main dashboard widgets' },
+            { name: 'Authentication', files: 28, subdirs: 6, purpose: 'Login, signup, password flows' },
+            { name: 'ProjectDetailsScreen', files: 25, subdirs: 4, purpose: 'Project details and management' },
+            { name: 'TransactionDetail', files: 24, subdirs: 3, purpose: 'Transaction information display' },
+            { name: 'Pricing', files: 22, subdirs: 3, purpose: 'Pricing workflows' },
+            { name: 'Calculator', files: 20, subdirs: 2, purpose: 'Calculation tools' },
+            { name: 'UserProfile', files: 18, subdirs: 2, purpose: 'User profile management' },
+            { name: 'NotificationsScreen', files: 15, subdirs: 1, purpose: 'Notification center' },
+            { name: 'Analytics', files: 40, subdirs: 3, purpose: 'Analytics and insights' },
+            { name: 'Other', files: 182, subdirs: 15, purpose: 'Various smaller screens' }
+        ];
+
+        // Route tree structure
+        const routeTree = `
+src/screens/
+├── Analytics/
+│   └── Insights/
+│       ├── Grid/
+│       ├── InsightsForm/
+│       └── ResultChart/
+├── Authentication/
+│   ├── Login/
+│   ├── Signup/
+│   ├── LostPassword/
+│   └── ResetPassword/
+├── admin/
+│   ├── organizations/
+│   ├── monitor/
+│   └── locations/
+├── TransactionDetail/
+│   ├── TransactionBody/
+│   ├── TransactionHeader/
+│   └── ActionMenu/
+├── ItemEntryForm/
+│   ├── EntryForm/
+│   ├── EntrySections/
+│   ├── SharedSections/
+│   └── ItemSections/
+├── dashboard/
+│   └── widgets/
+├── Calculator/
+├── catalog/
+│   ├── CatalogMap/
+│   └── SubCatalogList/
+├── TransactionsScreens/
+├── InventoryScreens/
+├── Pricing/
+├── ProjectDetailsScreen/
+├── SearchModule/
+├── UserProfile/
+├── ItemDatabaseScreen/
+├── ItemDetailScreen/
+│   └── Timeline/
+│       └── TimelineAnimation/
+└── ItemListScreen/
+        `.trim();
+
+        // ============================================
+        // POPULATE UI
+        // ============================================
+
+        // Route tree display
+        document.getElementById('routeTree').innerHTML = routeTree.split('\n').map(line => {
+            const isDir = line.includes('/');
+            const color = isDir ? 'var(--color-primary)' : 'var(--color-text-secondary)';
+            return `<div style="color: ${color};">${line.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</div>`;
+        }).join('');
+
+        // Feature table
+        const tableBody = document.getElementById('featureTable');
+        screenDirs.forEach(dir => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td><code>${dir.name}</code></td>
+                <td>${dir.files}</td>
+                <td>${dir.subdirs}</td>
+                <td>${dir.purpose}</td>
+            `;
+            tableBody.appendChild(row);
+        });
+
+        // ============================================
+        // CHARTS
+        // ============================================
+
+        function getChartColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return {
+                text: isDark ? '#ffffff' : '#333333',
+                grid: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+            };
+        }
+
+        const colors = getChartColors();
+
+        // Feature Area Chart
+        const featureCtx = document.getElementById('featureChart').getContext('2d');
+        new Chart(featureCtx, {
+            type: 'bar',
+            data: {
+                labels: screenDirs.slice(0, 12).map(d => d.name),
+                datasets: [{
+                    label: 'Screen Files',
+                    data: screenDirs.slice(0, 12).map(d => d.files),
+                    backgroundColor: screenDirs.slice(0, 12).map((_, i) =>
+                        i < 3 ? '#0a93ed' : i < 6 ? '#0064b4' : '#40a2ff'
+                    ),
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    },
+                    y: {
+                        ticks: {
+                            color: colors.text,
+                            font: { size: 11 }
+                        },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Complexity Bubble Chart (using scatter with sized points)
+        const complexityCtx = document.getElementById('complexityChart').getContext('2d');
+        new Chart(complexityCtx, {
+            type: 'bubble',
+            data: {
+                datasets: [{
+                    label: 'Screen Directories',
+                    data: screenDirs.slice(0, 15).map((d, i) => ({
+                        x: d.subdirs,
+                        y: d.files,
+                        r: Math.sqrt(d.files) * 2,
+                        name: d.name
+                    })),
+                    backgroundColor: 'rgba(10, 147, 237, 0.6)',
+                    borderColor: '#0a93ed',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Sub-directories',
+                            color: colors.text
+                        },
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'File Count',
+                            color: colors.text
+                        },
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                const point = context.raw;
+                                return `${screenDirs[context.dataIndex].name}: ${point.y} files, ${point.x} subdirs`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

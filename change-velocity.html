@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme - Change Velocity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1>Change Velocity</h1>
+            <p>Git commit history and development activity trends</p>
+        </div>
+        <div class="header-right">
+            <a href="index.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">2,506</div>
+                <div class="stat-label">Total Commits (24 months)</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value">69</div>
+                <div class="stat-label">Contributors</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-value">311</div>
+                <div class="stat-label">Peak Month (Oct 2025)</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-value">105</div>
+                <div class="stat-label">Average Monthly Commits</div>
+            </div>
+        </div>
+
+        <!-- Monthly Commits Chart -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Monthly Commit Activity</h3>
+            <canvas id="commitChart"></canvas>
+        </div>
+
+        <!-- Top Contributors Chart -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Top Contributors (Commits to src/)</h3>
+            <canvas id="contributorChart"></canvas>
+        </div>
+
+        <!-- Activity Trend -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Quarterly Trend</h3>
+            <canvas id="trendChart"></canvas>
+        </div>
+
+        <!-- Methodology -->
+        <div class="methodology">
+            <h3>How This Data Was Gathered</h3>
+            <p>This visualization analyzes git commit history for the Acme frontend over the last 24 months.</p>
+
+            <h4>Data Sources</h4>
+            <ul>
+                <li><strong>Monthly commits:</strong> <code>git log --all --format="%ai" -- src/ | cut -d- -f1,2 | sort | uniq -c</code></li>
+                <li><strong>Unique contributors:</strong> <code>git log --format="%an" | sort -u | wc -l</code> = 69</li>
+                <li><strong>Top contributors:</strong> <code>git log --all --format="%an" -- src/ | sort | uniq -c | sort -rn | head -20</code></li>
+            </ul>
+
+            <h4>Key Observations</h4>
+            <ul>
+                <li><strong>High activity periods:</strong> September-October 2025 saw peak development with 276 and 311 commits respectively</li>
+                <li><strong>Steady baseline:</strong> Most months maintain 50-100 commits, indicating consistent maintenance</li>
+                <li><strong>Team distribution:</strong> Two primary contributors (Developer A and Developer B) account for significant commit volume</li>
+                <li><strong>Recent activity:</strong> December 2025 and January 2026 show reduced but ongoing activity</li>
+            </ul>
+
+            <h4>Assumptions</h4>
+            <ul>
+                <li>Commit counts include all branches and merges</li>
+                <li>Commits are counted by calendar month in the author's timezone</li>
+                <li>Multi-author commits are attributed to the committer</li>
+            </ul>
+
+            <p class="methodology-date">Data collected: January 05, 2026</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Acme Frontend Analysis Report | <a href="architecture-analysis.html">Read the Full Analysis</a></p>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA COLLECTION - Run: 2026-01-05
+        // ============================================
+
+        // From: git log --all --format="%ai" -- src/ | cut -d- -f1,2 | sort | uniq -c | tail -24
+        const monthlyCommits = [
+            { month: '2024-02', commits: 263 },
+            { month: '2024-03', commits: 231 },
+            { month: '2024-04', commits: 91 },
+            { month: '2024-05', commits: 68 },
+            { month: '2024-06', commits: 61 },
+            { month: '2024-07', commits: 85 },
+            { month: '2024-08', commits: 79 },
+            { month: '2024-09', commits: 59 },
+            { month: '2024-10', commits: 57 },
+            { month: '2024-11', commits: 38 },
+            { month: '2024-12', commits: 33 },
+            { month: '2025-01', commits: 24 },
+            { month: '2025-02', commits: 33 },
+            { month: '2025-03', commits: 35 },
+            { month: '2025-04', commits: 51 },
+            { month: '2025-05', commits: 52 },
+            { month: '2025-06', commits: 91 },
+            { month: '2025-07', commits: 183 },
+            { month: '2025-08', commits: 170 },
+            { month: '2025-09', commits: 276 },
+            { month: '2025-10', commits: 311 },
+            { month: '2025-11', commits: 135 },
+            { month: '2025-12', commits: 75 },
+            { month: '2026-01', commits: 8 }
+        ];
+
+        // From: git log --all --format="%an" -- src/ | sort | uniq -c | sort -rn | head -15
+        // Names anonymized for report
+        const topContributors = [
+            { name: 'Developer A', commits: 3639 },
+            { name: 'Developer B', commits: 3177 },
+            { name: 'Developer C', commits: 920 },
+            { name: 'Developer D', commits: 894 },
+            { name: 'Developer E', commits: 506 },
+            { name: 'Developer F', commits: 370 },
+            { name: 'Developer G', commits: 259 },
+            { name: 'Developer H', commits: 256 },
+            { name: 'Developer I', commits: 238 },
+            { name: 'Developer J', commits: 223 }
+        ];
+
+        // Calculate totals
+        const totalCommits = monthlyCommits.reduce((sum, m) => sum + m.commits, 0);
+        const avgCommits = Math.round(totalCommits / monthlyCommits.length);
+        const peakMonth = monthlyCommits.reduce((max, m) => m.commits > max.commits ? m : max);
+
+        // ============================================
+        // CHARTS
+        // ============================================
+
+        function getChartColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return {
+                text: isDark ? '#ffffff' : '#333333',
+                grid: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+            };
+        }
+
+        const colors = getChartColors();
+
+        // Monthly Commits Line Chart
+        const commitCtx = document.getElementById('commitChart').getContext('2d');
+        new Chart(commitCtx, {
+            type: 'line',
+            data: {
+                labels: monthlyCommits.map(m => m.month),
+                datasets: [{
+                    label: 'Commits',
+                    data: monthlyCommits.map(m => m.commits),
+                    borderColor: '#0a93ed',
+                    backgroundColor: 'rgba(10, 147, 237, 0.1)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 4,
+                    pointBackgroundColor: '#0a93ed'
+                }, {
+                    label: 'Average',
+                    data: monthlyCommits.map(() => avgCommits),
+                    borderColor: '#ff8e23',
+                    borderDash: [5, 5],
+                    borderWidth: 2,
+                    pointRadius: 0,
+                    fill: false
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    x: {
+                        ticks: {
+                            color: colors.text,
+                            maxRotation: 45,
+                            minRotation: 45
+                        },
+                        grid: { color: colors.grid }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        labels: { color: colors.text }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            afterLabel: function(context) {
+                                if (context.datasetIndex === 0) {
+                                    const diff = context.raw - avgCommits;
+                                    const sign = diff >= 0 ? '+' : '';
+                                    return `${sign}${diff} vs average`;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        });
+
+        // Top Contributors Bar Chart
+        const contributorCtx = document.getElementById('contributorChart').getContext('2d');
+        new Chart(contributorCtx, {
+            type: 'bar',
+            data: {
+                labels: topContributors.map(c => c.name),
+                datasets: [{
+                    label: 'Commits',
+                    data: topContributors.map(c => c.commits),
+                    backgroundColor: topContributors.map((_, i) =>
+                        i < 2 ? '#0a93ed' : i < 5 ? '#0064b4' : '#40a2ff'
+                    ),
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    },
+                    y: {
+                        ticks: { color: colors.text },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+
+        // Quarterly Trend Chart
+        const quarters = [
+            { q: 'Q1 2024', commits: 263 + 231 + 91 },
+            { q: 'Q2 2024', commits: 68 + 61 + 85 },
+            { q: 'Q3 2024', commits: 79 + 59 + 57 },
+            { q: 'Q4 2024', commits: 38 + 33 + 24 },
+            { q: 'Q1 2025', commits: 33 + 35 + 51 },
+            { q: 'Q2 2025', commits: 52 + 91 + 183 },
+            { q: 'Q3 2025', commits: 170 + 276 + 311 },
+            { q: 'Q4 2025', commits: 135 + 75 + 8 }
+        ];
+
+        const trendCtx = document.getElementById('trendChart').getContext('2d');
+        new Chart(trendCtx, {
+            type: 'bar',
+            data: {
+                labels: quarters.map(q => q.q),
+                datasets: [{
+                    label: 'Quarterly Commits',
+                    data: quarters.map(q => q.commits),
+                    backgroundColor: quarters.map((q, i) =>
+                        i >= 6 ? '#3cc86b' : i >= 4 ? '#0a93ed' : '#0064b4'
+                    ),
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    x: {
+                        ticks: { color: colors.text },
+                        grid: { display: false }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    }
+                },
+                plugins: {
+                    legend: { display: false },
+                    tooltip: {
+                        callbacks: {
+                            afterLabel: function(context) {
+                                const avgQuarterly = quarters.reduce((s, q) => s + q.commits, 0) / quarters.length;
+                                const diff = context.raw - avgQuarterly;
+                                const pct = ((diff / avgQuarterly) * 100).toFixed(0);
+                                const sign = diff >= 0 ? '+' : '';
+                                return `${sign}${pct}% vs average quarter`;
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

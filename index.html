@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme Frontend - Analysis Report</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+    </button>
+
+    <!-- Hero Section -->
+    <div class="hero">
+        <div class="logo">
+            <svg viewBox="0 0 200 50" fill="none" xmlns="http://www.w3.org/2000/svg" style="height: 48px;">
+                <defs>
+                    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#0064b4"/>
+                        <stop offset="100%" style="stop-color:#0a93ed"/>
+                    </linearGradient>
+                </defs>
+                <text x="0" y="38" font-family="Open Sans, sans-serif" font-size="40" font-weight="800" fill="url(#logoGradient)">Acme</text>
+            </svg>
+        </div>
+        <h2>Frontend Analysis Report</h2>
+        <p>Data-driven insights into the Acme application frontend codebase. Explore architecture patterns, technical debt, and development velocity metrics.</p>
+
+        <!-- Stats Bar -->
+        <div class="stats-bar">
+            <div class="stat">
+                <div class="stat-value">4,868</div>
+                <div class="stat-label">Source Files</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">1,004</div>
+                <div class="stat-label">Components</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">465</div>
+                <div class="stat-label">Test Files</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">75.8K</div>
+                <div class="stat-label">Lines of Code</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">69</div>
+                <div class="stat-label">Contributors</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Article Section -->
+    <div class="featured-section">
+        <div class="featured-article">
+            <span class="featured-label">Featured Analysis</span>
+            <h2>The State of Acme's Frontend</h2>
+            <p>A candid architectural review exploring what works, what hurts, and what the codebase reveals about releasing features under real-world constraints. This data-driven analysis identifies technical debt hotspots, celebrates architectural wins, and provides actionable recommendations.</p>
+            <a href="architecture-analysis.html" class="featured-button">
+                Read the Analysis
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </a>
+        </div>
+    </div>
+
+    <!-- Visualization Cards -->
+    <div class="container">
+        <h3 class="section-title">Codebase Overview</h3>
+        <div class="viz-grid">
+            <a href="codebase-health.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="32" cy="32" r="20"/>
+                        <path d="M32 16v8M32 40v8M16 32h8M40 32h8"/>
+                        <path d="M32 28a4 4 0 0 1 4 4"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Codebase Health Score</div>
+                    <div class="viz-desc">Composite health metric from stability, maintainability, and collaboration scores.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">Health Metrics</span>
+                        <span class="viz-tag">4,868 Files</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="component-hierarchy.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="22" y="4" width="20" height="12" rx="2"/>
+                        <rect x="6" y="28" width="20" height="12" rx="2"/>
+                        <rect x="38" y="28" width="20" height="12" rx="2"/>
+                        <rect x="6" y="48" width="20" height="12" rx="2"/>
+                        <rect x="38" y="48" width="20" height="12" rx="2"/>
+                        <path d="M32 16v6M16 28v-6h32v6M16 40v2M48 40v2"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Component Hierarchy</div>
+                    <div class="viz-desc">Treemap visualization of Atomic Design structure with atoms, components, and screens.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">Atomic Design</span>
+                        <span class="viz-tag">1,004 Components</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="dependencies.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="32" cy="32" r="8"/>
+                        <circle cx="16" cy="16" r="5"/>
+                        <circle cx="48" cy="16" r="5"/>
+                        <circle cx="16" cy="48" r="5"/>
+                        <circle cx="48" cy="48" r="5"/>
+                        <path d="M26 26l-6-6M38 26l6-6M26 38l-6 6M38 38l6 6"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Dependencies Analysis</div>
+                    <div class="viz-desc">Package dependencies categorized by purpose: UI, state, mapping, charts, and utilities.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">122 Production</span>
+                        <span class="viz-tag">73 Dev</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="routes-tree.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 8v48M12 16h40M12 28h32M12 40h24M12 52h16"/>
+                        <circle cx="52" cy="16" r="3"/>
+                        <circle cx="44" cy="28" r="3"/>
+                        <circle cx="36" cy="40" r="3"/>
+                        <circle cx="28" cy="52" r="3"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Routes Structure</div>
+                    <div class="viz-desc">Application navigation and screen organization by feature area.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">909 Screens</span>
+                        <span class="viz-tag">117 Routes</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+
+        <h3 class="section-title">Development Analytics</h3>
+        <div class="viz-grid">
+            <a href="change-velocity.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M8 56h48M12 48v-8M20 48v-16M28 48v-24M36 48v-12M44 48v-32M52 48v-20"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Change Velocity</div>
+                    <div class="viz-desc">Git commit history and development activity trends over 24 months.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">2,506 Commits</span>
+                        <span class="viz-tag">69 Contributors</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="technical-debt.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="10" y="36" width="10" height="20" rx="1"/>
+                        <rect x="27" y="24" width="10" height="32" rx="1"/>
+                        <rect x="44" y="14" width="10" height="42" rx="1"/>
+                        <path d="M8 8l8 8M16 8l-8 8"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Technical Debt Analysis</div>
+                    <div class="viz-desc">High-churn files, TODO counts, and maintenance hotspots identified.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">19 High-Churn</span>
+                        <span class="viz-tag">1,546 TODOs</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="file-evolution.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M8 32h48"/>
+                        <circle cx="16" cy="32" r="4"/>
+                        <circle cx="32" cy="32" r="4"/>
+                        <circle cx="48" cy="32" r="4"/>
+                        <path d="M16 24v-8M32 20v-12M48 24v-8"/>
+                        <path d="M16 40v8M32 44v12M48 40v8"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">File Evolution</div>
+                    <div class="viz-desc">Timeline of major file changes and codebase growth patterns.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">24 Months</span>
+                        <span class="viz-tag">Growth Trends</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="code-churn.html" class="viz-card">
+                <div class="viz-preview">
+                    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <rect x="8" y="8" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.3)"/>
+                        <rect x="26" y="8" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.6)"/>
+                        <rect x="44" y="8" width="12" height="12" rx="2" fill="rgba(255, 142, 35, 0.8)"/>
+                        <rect x="8" y="26" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.4)"/>
+                        <rect x="26" y="26" width="12" height="12" rx="2" fill="rgba(240, 0, 70, 0.8)"/>
+                        <rect x="44" y="26" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.5)"/>
+                        <rect x="8" y="44" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.2)"/>
+                        <rect x="26" y="44" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.3)"/>
+                        <rect x="44" y="44" width="12" height="12" rx="2" fill="rgba(10, 147, 237, 0.4)"/>
+                    </svg>
+                </div>
+                <div class="viz-content">
+                    <div class="viz-title">Code Churn Heatmap</div>
+                    <div class="viz-desc">Change intensity visualization and large file identification.</div>
+                    <div class="viz-tags">
+                        <span class="viz-tag">17 Large Files</span>
+                        <span class="viz-tag">Churn Patterns</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Acme Frontend Analysis Report | Data collected: January 05, 2026</p>
+        <p style="margin-top: 8px; font-size: 11px; opacity: 0.7;">All metrics are reproducible using the scripts documented in each visualization page.</p>
+    </div>
+</body>
+</html>

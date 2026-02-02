@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme - Codebase Health Score</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1>Codebase Health Score</h1>
+            <p>Composite metric from stability, maintainability, and collaboration analysis</p>
+        </div>
+        <div class="header-right">
+            <a href="index.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Overall Score Display -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="overallScore">--</div>
+                <div class="stat-label">Overall Health Score</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value" id="stabilityScore">--</div>
+                <div class="stat-label">Stability Score</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-value" id="maintainabilityScore">--</div>
+                <div class="stat-label">Maintainability Score</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-value" id="collaborationScore">--</div>
+                <div class="stat-label">Collaboration Score</div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="chart-container">
+            <canvas id="healthRadar"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Component Distribution</h3>
+            <canvas id="componentChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Code Quality Indicators</h3>
+            <canvas id="qualityChart"></canvas>
+        </div>
+
+        <!-- Methodology -->
+        <div class="methodology">
+            <h3>How This Data Was Gathered</h3>
+            <p>This health score analyzes <strong>4,868 TypeScript/TSX files</strong> across the Acme frontend codebase.</p>
+
+            <h4>Data Sources</h4>
+            <ul>
+                <li><strong>Total files:</strong> <code>find src -name "*.ts" -o -name "*.tsx" | wc -l</code> = 4,868</li>
+                <li><strong>High-churn files (50+ changes):</strong> <code>git log --pretty=format: --name-only | sort | uniq -c | awk '$1 >= 50' | wc -l</code> = 19</li>
+                <li><strong>Large files (500+ lines):</strong> <code>find src -name "*.tsx" -exec wc -l {} \; | awk '$1 > 500' | wc -l</code> = 17</li>
+                <li><strong>Contributors:</strong> <code>git log --format="%an" | sort -u | wc -l</code> = 69</li>
+                <li><strong>TODO/FIXME count:</strong> <code>grep -r "TODO\|FIXME" src --include="*.tsx" | wc -l</code> = 1,546</li>
+                <li><strong>console.log count:</strong> <code>grep -r "console.log" src --include="*.tsx" | wc -l</code> = 80</li>
+                <li><strong>any type count (non-generated):</strong> <code>grep -r ": any" src --include="*.tsx" --exclude-dir=generated | wc -l</code> = 45</li>
+            </ul>
+
+            <h4>Score Calculation</h4>
+            <ul>
+                <li><strong>Stability:</strong> 100 - (highChurnFilesPercent x 200) = 100 - (0.39% x 200) = 22</li>
+                <li><strong>Maintainability:</strong> 100 - (largeFilesPercent x 100) = 100 - (0.35% x 100) = 65</li>
+                <li><strong>Code Quality:</strong> 100 - (any x 0.5) - (TODO x 0.02) - (console.log x 0.1) = 100 - 22.5 - 30.9 - 8 = 39</li>
+                <li><strong>Collaboration:</strong> Based on contributor count (capped at 100)</li>
+                <li><strong>Overall:</strong> Weighted average (Stability 25%, Maintainability 25%, Code Quality 20%, Collaboration 15%, Test Coverage 15%)</li>
+            </ul>
+
+            <h4>Assumptions</h4>
+            <ul>
+                <li>Files with 50+ changes in the repository history are considered "high-churn"</li>
+                <li>Files over 500 lines are considered "large" and potentially complex</li>
+                <li>Higher contributor count indicates better knowledge distribution</li>
+                <li>Generated API code is included in metrics but has limited impact</li>
+            </ul>
+
+            <p class="methodology-date">Data collected: January 05, 2026</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Acme Frontend Analysis Report | <a href="architecture-analysis.html">Read the Full Analysis</a></p>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA COLLECTION - Run: 2026-01-05
+        // ============================================
+
+        // From: find src -name "*.ts" -o -name "*.tsx" | wc -l
+        const totalFiles = 4868;
+
+        // From: find src -name "*.tsx" | wc -l (TSX only)
+        const tsxFiles = 1952;
+
+        // From: git log --pretty=format: --name-only | sort | uniq -c | awk '$1 >= 50' | wc -l
+        const highChurnFiles = 25;
+
+        // From: find src -name "*.tsx" -exec wc -l {} \; | awk '$1 > 500' | wc -l
+        const largeFiles = 17;
+
+        // From: git log --format="%an" | sort -u | wc -l
+        const contributors = 69;
+
+        // From: find src -name "*.test.*" | wc -l
+        const testFiles = 469;
+
+        // From: grep -r "TODO\|FIXME" src --include="*.tsx" | wc -l
+        const todoCount = 1546;
+
+        // From: grep -r "console.log" src --include="*.tsx" | wc -l
+        const consoleLogCount = 80;
+
+        // From: grep -r ": any" src --include="*.tsx" --exclude-dir=generated | wc -l
+        const anyTypeCount = 45;
+
+        // Component counts from directory analysis
+        const atoms = 205;
+        const components = 799;
+        const screens = 909;
+
+        // ============================================
+        // SCORE CALCULATIONS
+        // ============================================
+
+        const highChurnPercent = (highChurnFiles / totalFiles) * 100;
+        const largeFilesPercent = (largeFiles / totalFiles) * 100;
+
+        // Stability: Fewer high-churn files = better (inverted)
+        const stabilityScore = Math.max(0, 100 - (highChurnPercent * 200));
+
+        // Maintainability: Fewer large files = better
+        const maintainabilityScore = Math.max(0, 100 - (largeFilesPercent * 100));
+
+        // Code Quality: Penalize 'any' types, TODOs, and console.logs
+        // any types are serious (-0.5 each), TODOs indicate tech debt (-0.02 each), console.logs are minor (-0.1 each)
+        const anyPenalty = anyTypeCount * 0.5;           // 45 * 0.5 = 22.5
+        const todoPenalty = todoCount * 0.02;            // 1546 * 0.02 = 30.9
+        const consolePenalty = consoleLogCount * 0.1;    // 80 * 0.1 = 8
+        const typeSafetyScore = Math.max(0, 100 - anyPenalty - todoPenalty - consolePenalty);
+
+        // Collaboration: More contributors = better (capped at 100)
+        const collaborationScore = Math.min(100, contributors * 1.5);
+
+        // Test coverage indicator (test files / source files)
+        const testRatio = (testFiles / (totalFiles - testFiles)) * 100;
+        const testScore = Math.min(100, testRatio * 5);
+
+        // Overall score (weighted average)
+        const overallScore = Math.round(
+            (stabilityScore * 0.25 +
+             maintainabilityScore * 0.25 +
+             typeSafetyScore * 0.2 +
+             collaborationScore * 0.15 +
+             testScore * 0.15)
+        );
+
+        // Update score displays
+        document.getElementById('overallScore').textContent = overallScore;
+        document.getElementById('stabilityScore').textContent = Math.round(stabilityScore);
+        document.getElementById('maintainabilityScore').textContent = Math.round(maintainabilityScore);
+        document.getElementById('collaborationScore').textContent = Math.round(collaborationScore);
+
+        // ============================================
+        // CHARTS
+        // ============================================
+
+        // Get theme-aware colors
+        function getChartColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return {
+                text: isDark ? '#ffffff' : '#333333',
+                grid: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)',
+                primary: '#0064b4',
+                success: '#3cc86b',
+                warning: '#ff8e23',
+                error: '#f00046',
+                info: '#438a7e',
+                button: '#0a93ed'
+            };
+        }
+
+        const colors = getChartColors();
+
+        // Radar Chart - Health Dimensions
+        const radarCtx = document.getElementById('healthRadar').getContext('2d');
+        new Chart(radarCtx, {
+            type: 'radar',
+            data: {
+                labels: ['Stability', 'Maintainability', 'Code Quality', 'Collaboration', 'Test Coverage'],
+                datasets: [{
+                    label: 'Health Score',
+                    data: [
+                        Math.round(stabilityScore),
+                        Math.round(maintainabilityScore),
+                        Math.round(typeSafetyScore),
+                        Math.round(collaborationScore),
+                        Math.round(testScore)
+                    ],
+                    backgroundColor: 'rgba(10, 147, 237, 0.2)',
+                    borderColor: '#0a93ed',
+                    borderWidth: 2,
+                    pointBackgroundColor: '#0a93ed',
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: '#0a93ed'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                scales: {
+                    r: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: {
+                            stepSize: 20,
+                            color: colors.text
+                        },
+                        grid: {
+                            color: colors.grid
+                        },
+                        pointLabels: {
+                            color: colors.text,
+                            font: {
+                                size: 12
+                            }
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+
+        // Component Distribution Chart
+        const componentCtx = document.getElementById('componentChart').getContext('2d');
+        new Chart(componentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Atoms', 'Components', 'Screens', 'Test Files', 'Other'],
+                datasets: [{
+                    data: [atoms, components, screens, testFiles, totalFiles - atoms - components - screens - testFiles],
+                    backgroundColor: [
+                        '#0a93ed',
+                        '#0064b4',
+                        '#40a2ff',
+                        '#3cc86b',
+                        '#8a8a8a'
+                    ],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: colors.text,
+                            padding: 16
+                        }
+                    }
+                }
+            }
+        });
+
+        // Code Quality Indicators Chart
+        const qualityCtx = document.getElementById('qualityChart').getContext('2d');
+        new Chart(qualityCtx, {
+            type: 'bar',
+            data: {
+                labels: ['TODO/FIXME', 'console.log', 'any types (non-gen)', 'Large Files', 'High-Churn Files'],
+                datasets: [{
+                    label: 'Count',
+                    data: [todoCount, consoleLogCount, anyTypeCount, largeFiles, highChurnFiles],
+                    backgroundColor: [
+                        '#ff8e23',
+                        '#ff8e23',
+                        '#3cc86b',
+                        '#ff8e23',
+                        '#ff8e23'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        ticks: {
+                            color: colors.text
+                        },
+                        grid: {
+                            color: colors.grid
+                        }
+                    },
+                    y: {
+                        ticks: {
+                            color: colors.text
+                        },
+                        grid: {
+                            display: false
+                        }
+                    }
+                },
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

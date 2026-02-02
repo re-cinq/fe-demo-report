@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme - Dependencies Analysis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1>Dependencies Analysis</h1>
+            <p>Package dependencies and technology stack overview</p>
+        </div>
+        <div class="header-right">
+            <a href="index.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="main-container">
+        <!-- Summary Stats -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value">122</div>
+                <div class="stat-label">Production Dependencies</div>
+            </div>
+            <div class="stat-card info">
+                <div class="stat-value">73</div>
+                <div class="stat-label">Dev Dependencies</div>
+            </div>
+            <div class="stat-card success">
+                <div class="stat-value">195</div>
+                <div class="stat-label">Total Packages</div>
+            </div>
+            <div class="stat-card warning">
+                <div class="stat-value">18.3</div>
+                <div class="stat-label">React (Major Version)</div>
+            </div>
+        </div>
+
+        <!-- Dependency Categories -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Dependencies by Category</h3>
+            <canvas id="categoryChart"></canvas>
+        </div>
+
+        <!-- Core Stack -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Core Technology Stack</h3>
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));">
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size: 24px;">React</div>
+                    <div class="stat-label">18.3.1</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size: 24px;">TypeScript</div>
+                    <div class="stat-label">5.4.5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size: 24px;">Vite</div>
+                    <div class="stat-label">Build Tool</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size: 24px;">Ant Design</div>
+                    <div class="stat-label">5.24.5</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size: 24px;">Redux Toolkit</div>
+                    <div class="stat-label">1.9.7</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" style="font-size: 24px;">React Query</div>
+                    <div class="stat-label">5.37.1</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Major Dependencies List -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">Key Dependencies</h3>
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Package</th>
+                        <th>Version</th>
+                        <th>Category</th>
+                        <th>Purpose</th>
+                    </tr>
+                </thead>
+                <tbody id="depsTable">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- UI Libraries Chart -->
+        <div class="chart-container">
+            <h3 style="margin-bottom: 16px; color: var(--color-primary);">UI & Visualization Libraries</h3>
+            <canvas id="uiChart"></canvas>
+        </div>
+
+        <!-- Methodology -->
+        <div class="methodology">
+            <h3>How This Data Was Gathered</h3>
+            <p>This analysis examines the package.json dependencies for the Acme frontend.</p>
+
+            <h4>Data Sources</h4>
+            <ul>
+                <li><strong>Production deps:</strong> <code>jq '.dependencies | keys | length' package.json</code> = 122</li>
+                <li><strong>Dev deps:</strong> <code>jq '.devDependencies | keys | length' package.json</code> = 73</li>
+                <li><strong>All deps:</strong> <code>jq -r '.dependencies | to_entries[] | "\(.key): \(.value)"' package.json</code></li>
+            </ul>
+
+            <h4>Notable Patterns</h4>
+            <ul>
+                <li><strong>Modern React:</strong> Using React 18.3 with concurrent features enabled</li>
+                <li><strong>Dual state management:</strong> Redux Toolkit for client state, React Query for server state</li>
+                <li><strong>Rich mapping:</strong> Mapbox GL, deck.gl, and nebula.gl for geospatial mapping features</li>
+                <li><strong>Form handling:</strong> Formik with Yup/Zod for validation</li>
+                <li><strong>Data visualization:</strong> ECharts, Recharts, and D3 for charts and graphs</li>
+            </ul>
+
+            <h4>Observations</h4>
+            <ul>
+                <li>122 production dependencies is substantial but manageable for a feature-rich application</li>
+                <li>Good separation between UI (Ant Design), mapping, and data visualization libraries</li>
+                <li>Feature flags (Unleash) indicate controlled rollout practices</li>
+                <li>Sentry integration for error monitoring</li>
+            </ul>
+
+            <p class="methodology-date">Data collected: January 05, 2026</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Acme Frontend Analysis Report | <a href="architecture-analysis.html">Read the Full Analysis</a></p>
+    </div>
+
+    <script>
+        // ============================================
+        // DATA COLLECTION - Run: 2026-01-05
+        // ============================================
+
+        // Categorized dependencies from package.json
+        const dependencies = {
+            'Core Framework': [
+                { name: 'react', version: '^18.3.1', purpose: 'UI Framework' },
+                { name: 'react-dom', version: '^18.3.1', purpose: 'DOM Rendering' },
+                { name: 'typescript', version: '^5.4.5', purpose: 'Type Safety' },
+                { name: 'react-router-dom', version: '^6.4.2', purpose: 'Routing' }
+            ],
+            'State Management': [
+                { name: '@reduxjs/toolkit', version: '1.9.7', purpose: 'Redux State' },
+                { name: 'react-redux', version: '^9.1.0', purpose: 'React-Redux Bindings' },
+                { name: '@tanstack/react-query', version: '^5.37.1', purpose: 'Server State' },
+                { name: 'immer', version: '9.0.21', purpose: 'Immutable Updates' },
+                { name: 'use-immer', version: '^0.10.0', purpose: 'Immer Hooks' }
+            ],
+            'UI Components': [
+                { name: 'antd', version: '^5.24.5', purpose: 'UI Library' },
+                { name: '@ant-design/icons', version: '^5.6.1', purpose: 'Icon Library' },
+                { name: '@ant-design/pro-layout', version: '^7.5.2', purpose: 'Pro Layout' },
+                { name: 'styled-components', version: '^6.1.17', purpose: 'CSS-in-JS' },
+                { name: 'react-select', version: '5.7.2', purpose: 'Select Component' }
+            ],
+            'Mapping': [
+                { name: 'mapbox-gl', version: '^3.3.0', purpose: 'Map Rendering' },
+                { name: 'react-map-gl', version: '^7.1.7', purpose: 'React Mapbox' },
+                { name: 'deck.gl', version: '^8.9.4', purpose: 'Data Visualization Layers' },
+                { name: '@nebula.gl/layers', version: '^1.0.4', purpose: 'Editable Layers' },
+                { name: '@react-google-maps/api', version: '^2.2.0', purpose: 'Google Maps' }
+            ],
+            'Charts & Viz': [
+                { name: 'echarts', version: '^5.5.0', purpose: 'Charting Library' },
+                { name: 'recharts', version: '^2.5.0', purpose: 'React Charts' },
+                { name: 'd3-scale', version: '^3.2.1', purpose: 'D3 Scales' },
+                { name: 'd3-geo', version: '^1.12.0', purpose: 'D3 Geography' }
+            ],
+            'Forms & Validation': [
+                { name: 'formik', version: '^2.1.4', purpose: 'Form State' },
+                { name: 'yup', version: '0.32.9', purpose: 'Schema Validation' },
+                { name: 'zod', version: '^3.21.4', purpose: 'Schema Validation' }
+            ],
+            'Utilities': [
+                { name: 'lodash', version: '^4.17.21', purpose: 'Utility Functions' },
+                { name: 'dayjs', version: '^1.11.11', purpose: 'Date Handling' },
+                { name: 'classnames', version: '^2.5.1', purpose: 'CSS Class Names' },
+                { name: 'fuse.js', version: '^7.0.0', purpose: 'Fuzzy Search' }
+            ],
+            'Monitoring': [
+                { name: '@sentry/react', version: '^9.10.1', purpose: 'Error Tracking' },
+                { name: '@piwikpro/react-piwik-pro', version: '^2.1.0', purpose: 'Analytics' },
+                { name: '@unleash/proxy-client-react', version: '^5.0.0', purpose: 'Feature Flags' }
+            ],
+            'Real-time': [
+                { name: 'socket.io-client', version: '^4.7.5', purpose: 'WebSocket Client' },
+                { name: 'talkjs', version: '^0.14.5', purpose: 'Chat Integration' }
+            ]
+        };
+
+        const categoryColors = {
+            'Core Framework': '#0a93ed',
+            'State Management': '#0064b4',
+            'UI Components': '#40a2ff',
+            'Mapping': '#3cc86b',
+            'Charts & Viz': '#ff8e23',
+            'Forms & Validation': '#438a7e',
+            'Utilities': '#8a8a8a',
+            'Monitoring': '#f00046',
+            'Real-time': '#ffbf00'
+        };
+
+        // ============================================
+        // POPULATE TABLE
+        // ============================================
+
+        const tableBody = document.getElementById('depsTable');
+        Object.entries(dependencies).forEach(([category, deps]) => {
+            deps.forEach(dep => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><code>${dep.name}</code></td>
+                    <td>${dep.version}</td>
+                    <td>${category}</td>
+                    <td>${dep.purpose}</td>
+                `;
+                tableBody.appendChild(row);
+            });
+        });
+
+        // ============================================
+        // CHARTS
+        // ============================================
+
+        function getChartColors() {
+            const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            return {
+                text: isDark ? '#ffffff' : '#333333',
+                grid: isDark ? 'rgba(255, 255, 255, 0.1)' : 'rgba(0, 0, 0, 0.1)'
+            };
+        }
+
+        const colors = getChartColors();
+
+        // Category Distribution Chart
+        const categoryData = Object.entries(dependencies).map(([name, deps]) => ({
+            name,
+            count: deps.length,
+            color: categoryColors[name]
+        }));
+
+        const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+        new Chart(categoryCtx, {
+            type: 'doughnut',
+            data: {
+                labels: categoryData.map(c => c.name),
+                datasets: [{
+                    data: categoryData.map(c => c.count),
+                    backgroundColor: categoryData.map(c => c.color),
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                        labels: {
+                            color: colors.text,
+                            padding: 12
+                        }
+                    }
+                }
+            }
+        });
+
+        // UI Libraries Bar Chart
+        const uiLibs = [
+            { name: 'Ant Design', weight: 100 },
+            { name: 'ECharts', weight: 75 },
+            { name: 'Mapbox GL', weight: 85 },
+            { name: 'deck.gl', weight: 70 },
+            { name: 'Recharts', weight: 50 },
+            { name: 'React Spring', weight: 40 },
+            { name: 'styled-components', weight: 65 },
+            { name: 'D3', weight: 45 }
+        ];
+
+        const uiCtx = document.getElementById('uiChart').getContext('2d');
+        new Chart(uiCtx, {
+            type: 'bar',
+            data: {
+                labels: uiLibs.map(l => l.name),
+                datasets: [{
+                    label: 'Usage Weight (estimated)',
+                    data: uiLibs.map(l => l.weight),
+                    backgroundColor: [
+                        '#0a93ed', '#ff8e23', '#3cc86b', '#40a2ff',
+                        '#0064b4', '#438a7e', '#ffbf00', '#8a8a8a'
+                    ],
+                    borderRadius: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: true,
+                indexAxis: 'y',
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        max: 100,
+                        ticks: { color: colors.text },
+                        grid: { color: colors.grid }
+                    },
+                    y: {
+                        ticks: { color: colors.text },
+                        grid: { display: false }
+                    }
+                },
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    </script>
+</body>
+</html>

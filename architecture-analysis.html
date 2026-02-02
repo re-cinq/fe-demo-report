@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acme - The State of the Frontend</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="theme.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <h1>The State of Acme's Frontend</h1>
+            <p>A data-driven architectural analysis</p>
+        </div>
+        <div class="header-right">
+            <a href="index.html" class="nav-link">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Back to Dashboard
+            </a>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="article-content">
+        <h2>Executive Summary</h2>
+        <p>
+            The Acme frontend is a mature React codebase comprising <strong>4,868 TypeScript/TSX files</strong> with approximately <strong>75,753 lines of code</strong>. Built on React 18.3 with TypeScript 5.4, it serves as the user interface for a comprehensive enterprise application. The codebase has been actively developed by <strong>69 contributors</strong> over multiple years, with clear architectural patterns emerging from the Atomic Design methodology.
+        </p>
+        <p>
+            This analysis examines the codebase through quantitative metrics and architectural patterns to identify areas of strength and concern. The data reveals a well-organized component library alongside concentrated technical debt in specific areas that warrant attention.
+        </p>
+
+        <div class="callout warning">
+            <strong>Key Finding:</strong> The top 19 files (0.4% of the codebase) have accumulated 50+ changes each, indicating concentrated maintenance burden. The <code>App.tsx</code> file alone has 272 recorded changes, making it the primary hotspot for refactoring consideration.
+        </div>
+
+        <h2>The Problems</h2>
+        <p>
+            Before discussing what's working, let's address the pain points that the data reveals. Understanding these issues is essential for prioritizing improvements.
+        </p>
+
+        <h3>Technical Debt Hotspots</h3>
+        <p>
+            The <a href="technical-debt.html">technical debt analysis</a> identifies 19 high-churn files that have been modified 50+ times throughout the project's history. These files represent concentrated maintenance burden and are prime candidates for refactoring:
+        </p>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>File</th>
+                    <th>Changes</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><code>src/App.tsx</code></td>
+                    <td>272</td>
+                    <td>Core</td>
+                </tr>
+                <tr>
+                    <td><code>src/api/node-backend/generated/models/index.ts</code></td>
+                    <td>240</td>
+                    <td>Generated API</td>
+                </tr>
+                <tr>
+                    <td><code>src/api/node-backend/backendService.ts</code></td>
+                    <td>159</td>
+                    <td>API Layer</td>
+                </tr>
+                <tr>
+                    <td><code>src/screens/ItemEntryForm/ItemForm.test.tsx</code></td>
+                    <td>133</td>
+                    <td>Tests</td>
+                </tr>
+                <tr>
+                    <td><code>src/screens/InventoryScreens/InventoryScreen/InventoryBody.tsx</code></td>
+                    <td>131</td>
+                    <td>Screens</td>
+                </tr>
+                <tr>
+                    <td><code>src/screens/catalog/CatalogScreen.tsx</code></td>
+                    <td>117</td>
+                    <td>Screens</td>
+                </tr>
+                <tr>
+                    <td><code>src/components/LocationMap/LocationMap.tsx</code></td>
+                    <td>113</td>
+                    <td>Components</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <a href="technical-debt.html" class="reference-card">
+            <div class="reference-icon">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="10" y="36" width="10" height="20" rx="1"/>
+                    <rect x="27" y="24" width="10" height="32" rx="1"/>
+                    <rect x="44" y="14" width="10" height="42" rx="1"/>
+                </svg>
+            </div>
+            <div class="reference-content">
+                <div class="reference-title">Technical Debt Analysis</div>
+                <div class="reference-desc">Explore high-churn files and maintenance hotspots in detail.</div>
+            </div>
+        </a>
+
+        <h3>Type Safety Status</h3>
+        <p>
+            Excluding generated API code, the codebase contains only <span class="stat-inline">45</span> instances of the <code>: any</code> type annotation in hand-written source files. This is an impressively low number for a codebase of this size, indicating strong type discipline among developers. The total of 4,380 <code>any</code> usages includes auto-generated API client files which are outside developer control.
+        </p>
+
+        <div class="callout success">
+            <strong>Strength:</strong> Only 45 uses of <code>any</code> type in non-generated code (0.001% of files) demonstrates excellent TypeScript discipline. The generated API code accounts for the remaining 4,335 instances.
+        </div>
+
+        <h3>Large File Complexity</h3>
+        <p>
+            The <a href="code-churn.html">code churn analysis</a> reveals <strong>17 files exceeding 500 lines</strong> of code. Large files are harder to understand, test, and maintain. The largest files include:
+        </p>
+
+        <ul>
+            <li><strong>ItemForm.test.tsx</strong> - 1,428 lines: Extensive test file that could benefit from splitting into focused test modules</li>
+            <li><strong>helper.tsx</strong> - 876 lines: Utility file in ItemEntryForm that likely contains multiple responsibilities</li>
+            <li><strong>DataGridStatic.test.tsx</strong> - 871 lines: Another large test file indicating complex component behavior</li>
+            <li><strong>LocationMapStatic.tsx</strong> - 690 lines: Map rendering component with accumulated complexity</li>
+            <li><strong>Clock.tsx</strong> - 675 lines: Single component handling time zone displays across multiple formats</li>
+        </ul>
+
+        <h3>Outstanding Code Quality Issues</h3>
+        <p>
+            The codebase contains indicators of incomplete work and debugging artifacts:
+        </p>
+        <ul>
+            <li><strong>1,546 TODO/FIXME comments</strong>: Accumulated technical notes that may represent forgotten tasks or known issues</li>
+            <li><strong>80 console.log statements</strong>: Debugging code that escaped cleanup, potentially impacting production performance and exposing internal state</li>
+        </ul>
+
+        <h2>What's Working Well</h2>
+        <p>
+            Despite the challenges, several architectural decisions have proven valuable and should be preserved or expanded.
+        </p>
+
+        <h3>Atomic Design Implementation</h3>
+        <p>
+            The codebase follows a clear Atomic Design methodology with <strong>205 atoms</strong> and <strong>799 components</strong>. This separation provides a strong foundation for design system consistency and component reusability. The atoms directory contains foundational UI elements while the components directory houses more complex compositions.
+        </p>
+
+        <a href="component-hierarchy.html" class="reference-card">
+            <div class="reference-icon">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="22" y="4" width="20" height="12" rx="2"/>
+                    <rect x="6" y="28" width="20" height="12" rx="2"/>
+                    <rect x="38" y="28" width="20" height="12" rx="2"/>
+                    <path d="M32 16v6M16 28v-6h32v6"/>
+                </svg>
+            </div>
+            <div class="reference-content">
+                <div class="reference-title">Component Hierarchy</div>
+                <div class="reference-desc">Visualize the atomic design structure with treemap analysis.</div>
+            </div>
+        </a>
+
+        <h3>Comprehensive Test Coverage</h3>
+        <p>
+            With <strong>465 test files</strong>, the codebase demonstrates a commitment to testing. The presence of dedicated test files for complex components like forms and data grids indicates awareness of quality assurance needs. The test-to-source ratio (~9.5%) shows testing is integrated into the development workflow.
+        </p>
+
+        <h3>Modern Technology Stack</h3>
+        <p>
+            The technology choices reflect current best practices:
+        </p>
+        <ul>
+            <li><strong>React 18.3</strong> with concurrent features and Suspense support</li>
+            <li><strong>TypeScript 5.4</strong> for type safety</li>
+            <li><strong>Vite</strong> for fast development builds</li>
+            <li><strong>React Query (TanStack Query)</strong> for server state management</li>
+            <li><strong>Redux Toolkit</strong> for client state with RTK Query integration</li>
+            <li><strong>Ant Design 5.24</strong> as the UI component library</li>
+        </ul>
+
+        <a href="dependencies.html" class="reference-card">
+            <div class="reference-icon">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="32" cy="32" r="8"/>
+                    <circle cx="16" cy="16" r="5"/>
+                    <circle cx="48" cy="16" r="5"/>
+                    <circle cx="16" cy="48" r="5"/>
+                    <circle cx="48" cy="48" r="5"/>
+                    <path d="M26 26l-6-6M38 26l6-6M26 38l-6 6M38 38l6 6"/>
+                </svg>
+            </div>
+            <div class="reference-content">
+                <div class="reference-title">Dependencies Analysis</div>
+                <div class="reference-desc">Explore the 122 production and 73 development dependencies.</div>
+            </div>
+        </a>
+
+        <h3>Feature-Organized Screen Structure</h3>
+        <p>
+            The <strong>909 screen files</strong> organized by feature (Authentication, ItemEntryForm, Catalog, Inventory, etc.) facilitate code discovery and ownership. Each feature area contains its own components, tests, and utilities, reducing cross-feature coupling.
+        </p>
+
+        <h3>Active Development Velocity</h3>
+        <p>
+            The <a href="change-velocity.html">change velocity analysis</a> shows consistent development activity, with notable peaks in September-October 2025 (276 and 311 commits respectively). This indicates an active project with ongoing feature development and maintenance.
+        </p>
+
+        <div class="pull-quote">
+            The architectural patterns observed are not the result of a singular, flawed design, but the cumulative effect of many small, seemingly rational decisions made in isolation over years of continuous development.
+        </div>
+
+        <h2>What Can Be Improved</h2>
+        <p>
+            Based on the data analysis, here are specific, actionable recommendations organized by implementation timeline.
+        </p>
+
+        <h3>Quick Wins (Immediate Impact)</h3>
+        <ol>
+            <li>
+                <strong>Audit and remove console.log statements</strong>: The 80 instances can be found and removed systematically. Consider adding an ESLint rule to prevent future occurrences.
+            </li>
+            <li>
+                <strong>Split the largest test files</strong>: ItemForm.test.tsx (1,428 lines) can be split into focused test modules (validation, submission, field interactions) for better maintainability.
+            </li>
+            <li>
+                <strong>Review TODO/FIXME comments</strong>: Triage the 1,546 comments to identify items that can be closed, converted to tickets, or removed as outdated.
+            </li>
+        </ol>
+
+        <h3>Medium-term Improvements</h3>
+        <ol>
+            <li>
+                <strong>Refactor App.tsx</strong>: With 272 changes, this file is the primary bottleneck. Extract routing configuration, provider setup, and initialization logic into separate modules.
+            </li>
+            <li>
+                <strong>Maintain type safety discipline</strong>: With only 45 <code>any</code> usages in non-generated code, continue this excellent practice. Consider enabling stricter TypeScript compiler options to further strengthen type safety.
+            </li>
+            <li>
+                <strong>Extract shared map logic</strong>: LocationMap.tsx (113 changes) and LocationMapStatic.tsx (690 lines) suggest opportunities to extract reusable map utilities and reduce duplication.
+            </li>
+            <li>
+                <strong>Decompose helper.tsx</strong>: The 876-line helper file in ItemEntryForm likely contains multiple responsibilities that should be split by domain.
+            </li>
+        </ol>
+
+        <h3>Long-term Architectural Changes</h3>
+        <ol>
+            <li>
+                <strong>Establish code ownership</strong>: With 69 contributors, consider implementing CODEOWNERS to ensure consistent review and maintenance of critical paths.
+            </li>
+            <li>
+                <strong>Formalize the design system</strong>: The 205 atoms provide a foundation for a documented design system with guidelines and usage examples.
+            </li>
+            <li>
+                <strong>Monitor and prevent churn</strong>: Set up metrics to identify files accumulating changes and proactively refactor before they become hotspots.
+            </li>
+        </ol>
+
+        <a href="codebase-health.html" class="reference-card">
+            <div class="reference-icon">
+                <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M32 8v12M32 44v12M8 32h12M44 32h12"/>
+                    <circle cx="32" cy="32" r="20"/>
+                    <path d="M32 24a8 8 0 0 1 8 8"/>
+                </svg>
+            </div>
+            <div class="reference-content">
+                <div class="reference-title">Codebase Health Score</div>
+                <div class="reference-desc">View the composite health metrics and trend analysis.</div>
+            </div>
+        </a>
+
+        <div class="verdict-card">
+            <div class="verdict-title">Overall Assessment</div>
+            <div class="verdict-text">
+                The Acme frontend is a substantial, actively-maintained codebase with solid architectural foundations and excellent type safety discipline. The primary concerns center around accumulated complexity in specific high-churn files rather than systemic architectural issues. Targeted refactoring of the identified hotspots would significantly improve maintainability without requiring a major rewrite.
+            </div>
+        </div>
+
+        <h2>Methodology</h2>
+        <p>
+            This analysis is based on data collected on January 5, 2026 using reproducible scripts documented in each visualization page. All metrics were gathered from the Acme frontend repository using standard Unix tools and git history analysis.
+        </p>
+
+        <h3>Data Sources</h3>
+        <ul>
+            <li><strong>File counts</strong>: <code>find src -name "*.tsx" | wc -l</code></li>
+            <li><strong>Lines of code</strong>: <code>find src -name "*.tsx" | xargs wc -l</code></li>
+            <li><strong>Git history</strong>: <code>git log --all --pretty=format: --name-only</code></li>
+            <li><strong>Contributors</strong>: <code>git log --format="%an" | sort -u</code></li>
+            <li><strong>Code quality</strong>: <code>grep -r "pattern" src --include="*.tsx"</code></li>
+        </ul>
+
+        <h3>Explore the Visualizations</h3>
+        <p>Each visualization page includes detailed methodology and the specific commands used to gather its data:</p>
+        <ul>
+            <li><a href="codebase-health.html">Codebase Health Score</a> - Composite health metrics</li>
+            <li><a href="component-hierarchy.html">Component Hierarchy</a> - Atomic design structure</li>
+            <li><a href="change-velocity.html">Change Velocity</a> - Commit history trends</li>
+            <li><a href="technical-debt.html">Technical Debt Analysis</a> - High-churn file identification</li>
+            <li><a href="dependencies.html">Dependencies</a> - Package analysis</li>
+            <li><a href="routes-tree.html">Routes Structure</a> - Application navigation</li>
+            <li><a href="file-evolution.html">File Evolution</a> - Timeline of major files</li>
+            <li><a href="code-churn.html">Code Churn</a> - Change intensity heatmap</li>
+        </ul>
+
+        <div class="methodology">
+            <h3>How This Analysis Was Conducted</h3>
+            <p>This report analyzes <strong>4,868 TypeScript/TSX files</strong> from the Acme frontend codebase.</p>
+
+            <h4>Key Metrics Collected</h4>
+            <ul>
+                <li><strong>Source files:</strong> 4,868 (via <code>find src -name "*.ts" -o -name "*.tsx" | wc -l</code>)</li>
+                <li><strong>Components:</strong> 1,004 (atoms + components directories)</li>
+                <li><strong>Screens:</strong> 909 files</li>
+                <li><strong>Test files:</strong> 465</li>
+                <li><strong>Lines of code:</strong> 75,753</li>
+                <li><strong>Contributors:</strong> 69</li>
+                <li><strong>High-churn files (50+ changes):</strong> 19</li>
+            </ul>
+
+            <h4>Assumptions</h4>
+            <ul>
+                <li>Git history represents the complete development timeline</li>
+                <li>File change counts include all branches and merges</li>
+                <li>Generated code (API models) is included in metrics but noted where relevant</li>
+            </ul>
+
+            <p class="methodology-date">Data collected: January 05, 2026</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Acme Frontend Analysis Report | Data collected: January 05, 2026</p>
+    </div>
+</body>
+</html>
